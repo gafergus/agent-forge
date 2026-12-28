@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-forge"
+version = "0.1.0"
+description = "Config-driven production agent builder & runtime with 4-way state separation, explicit dependency graphs, evidence loops, partial rejection returns, and idempotent reconciliation recovery."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Glen Ferguson", email = "glen@ferguson76.com" }]
+dependencies = [
+  "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/gafergus/agent-forge"
+Repository = "https://github.com/gafergus/agent-forge"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+agent-forge = "agent_forge.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_forge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
